@@ -16,6 +16,8 @@ Start a new Pi session in T3 Code to load the extension for the first time.
 
 When Pi is idle, send `/pi-reload` as a message in T3 Code. It calls Pi's `ctx.reload()` API to reload extensions, skills, prompt templates, themes, and context files, just like `/reload` in Pi's terminal UI. It doesn't restart T3 Code or send a request to the model.
 
+T3 Code caches slash commands separately, so new commands may not appear in autocomplete after `/pi-reload`. A `/reload-plugins` alias could trigger a refresh, but `pi-t3` doesn't currently provide one.
+
 ## `/pi-recap`
 
 Send `/pi-recap` to catch up on the current branch. Pi waits until idle, then starts a normal agent turn with a hidden instruction. The agent replies in Markdown with the goal, progress, decisions, open questions, and one recommended next step. T3 Code receives a streaming assistant reply rather than a plain-text notice.
