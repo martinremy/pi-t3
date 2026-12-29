@@ -1,0 +1,17 @@
+{
+  "name": "pi-t3",
+  "version": "0.1.0",
+  "description": "Pi commands and behaviors for T3 Code",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./src/index.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
