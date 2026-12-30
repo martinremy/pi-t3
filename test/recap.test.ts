@@ -45,6 +45,19 @@ for (const mode of ["rpc", "json", "print"]) {
   });
 }
 
+test("recap requests a local 24-hour title and level-three sections", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(2026, 5, 8, 14, 5) });
+  const { messages } = await run("rpc");
+  assert.deepEqual(messages[0].message.content.match(/^#.*$/gm), [
+    "## Session recap Monday, Jun 8, 2026, 14:05",
+    "### Goal",
+    "### Progress",
+    "### Decisions",
+    "### Still open",
+    "### Recommended next step",
+  ]);
+});
+
 test("summarized branches can be recapped", async () => {
   for (const type of ["compaction", "branch_summary"]) {
     assert.equal((await run("rpc", [{ type }])).messages.length, 1);

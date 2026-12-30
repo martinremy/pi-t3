@@ -22,6 +22,8 @@ T3 Code caches slash commands separately, so new commands may not appear in auto
 
 Send `/pi-recap` to catch up on the current branch. Pi waits until idle, then starts a normal agent turn with a hidden instruction. The agent replies in Markdown with the goal, progress, decisions, open questions, and one recommended next step. T3 Code receives a streaming assistant reply rather than a plain-text notice.
 
+The recap starts with a heading like `## Session recap Monday, Jun 8, 2026, 14:05`, using the Pi host's local 24-hour clock. Each section uses a level-three heading, such as `### Goal`.
+
 The agent uses the current conversation context, including any compaction summaries. Both the hidden instruction and reply remain in session history and model context. The instruction asks the agent not to use tools or continue the work; it doesn't disable tools. Normal provider charges apply.
 
 Print and JSON modes use Pi's standard assistant output. This command doesn't support Pi's terminal UI.
